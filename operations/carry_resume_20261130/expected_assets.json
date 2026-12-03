@@ -1,0 +1,25 @@
+{
+  "object_mass_kg": 4.0,
+  "files": [
+    {
+      "relative_path": "assets/box/box.urdf",
+      "sha256": "93ae0c7b022a9f10c7fd20509b04d9d33b5f970f858b2aee814cdffd41f6a19d",
+      "size_bytes": 772
+    },
+    {
+      "relative_path": "assets/box/box.obj",
+      "sha256": "1007aabd4b6148143929fb26de872a28df6d03d33166d2cd5c392c36818f0e2f",
+      "size_bytes": 975169
+    },
+    {
+      "relative_path": "assets/motions/carry.pkl",
+      "sha256": "e65d19d00b9dee0e4d9ee7b9127443a6811cb01d986a9db93af850f0f19fe16f",
+      "size_bytes": 205786
+    },
+    {
+      "relative_path": "assets/motions/carry.npz",
+      "sha256": "aaf03859912f65406142b7d10b6411d000624fcfaba731e892159116895f5247",
+      "size_bytes": 12602
+    }
+  ]
+}

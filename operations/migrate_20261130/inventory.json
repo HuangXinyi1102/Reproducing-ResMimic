@@ -1,0 +1,1582 @@
+{
+  "prepared_at_utc": "2026-11-30T07:34:28.920935+00:00",
+  "source": "/home/ys/桌面/ResMimic",
+  "target": "oneg-server-001@192.168.112.240:22:/home/oneg-server-001/projects/ResMimic",
+  "source_commit": "f31fbc86593216fb1088027323f78e3412f2060c",
+  "tracked_changes": [
+    " M legged_gym/legged_gym/envs/g1/g1_hoi.py",
+    " M legged_gym/legged_gym/envs/g1/g1_hoi_config.py",
+    " M legged_gym/legged_gym/envs/g1/g1_mimic_future.py",
+    " M legged_gym/legged_gym/scripts/play.py",
+    " M legged_gym/legged_gym/scripts/play_residual.py",
+    " M legged_gym/legged_gym/scripts/save_jit.py",
+    " M rsl_rl/rsl_rl/modules/actor_critic_future.py",
+    " M rsl_rl/rsl_rl/runners/on_policy_dagger_runner.py",
+    " D rsl_rl/tests/test_actor_critic_future.py"
+  ],
+  "runs": [
+    {
+      "path": "residual_check/kneel-smoke.5ss871",
+      "bytes": 27273653,
+      "checkpoint_count": 1,
+      "max_checkpoint_filename": 0,
+      "checkpoints": [
+        {
+          "iteration_from_filename": 0,
+          "relative_path": "legged_gym/logs/residual_check/kneel-smoke.5ss871/model_0.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        }
+      ],
+      "files": [
+        "eval.log",
+        "model_0.pt",
+        "train.log"
+      ]
+    },
+    {
+      "path": "resmimic_carry/carry_4080_20261125_121813",
+      "bytes": 27316846,
+      "checkpoint_count": 1,
+      "max_checkpoint_filename": 0,
+      "checkpoints": [
+        {
+          "iteration_from_filename": 0,
+          "relative_path": "legged_gym/logs/resmimic_carry/carry_4080_20261125_121813/model_0.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        }
+      ],
+      "files": [
+        "model_0.pt",
+        "train.log",
+        "train.pid"
+      ]
+    },
+    {
+      "path": "resmimic_carry/carry_box_gpu3_20261125",
+      "bytes": 109180674,
+      "checkpoint_count": 4,
+      "max_checkpoint_filename": 39000,
+      "checkpoints": [
+        {
+          "iteration_from_filename": 0,
+          "relative_path": "legged_gym/logs/resmimic_carry/carry_box_gpu3_20261125/model_0.pt",
+          "bytes": 27253930,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 600,
+          "relative_path": "legged_gym/logs/resmimic_carry/carry_box_gpu3_20261125/model_600.pt",
+          "bytes": 27254338,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 25500,
+          "relative_path": "legged_gym/logs/resmimic_carry/carry_box_gpu3_20261125/model_25500.pt",
+          "bytes": 27254746,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 39000,
+          "relative_path": "legged_gym/logs/resmimic_carry/carry_box_gpu3_20261125/model_39000.pt",
+          "bytes": 27254746,
+          "symlink_target": null
+        }
+      ],
+      "files": [
+        "model_0.pt",
+        "model_25500.pt",
+        "model_39000.pt",
+        "model_600.pt",
+        "play_carry.py",
+        "playback-0.log",
+        "playback-39000.log",
+        "playback-600.log",
+        "training-reward.html"
+      ]
+    },
+    {
+      "path": "resmimic_carry/carry_gpu3_20261125",
+      "bytes": 54519956,
+      "checkpoint_count": 2,
+      "max_checkpoint_filename": 2600,
+      "checkpoints": [
+        {
+          "iteration_from_filename": 0,
+          "relative_path": "legged_gym/logs/resmimic_carry/carry_gpu3_20261125/model_0.pt",
+          "bytes": 27253930,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 2600,
+          "relative_path": "legged_gym/logs/resmimic_carry/carry_gpu3_20261125/model_2600.pt",
+          "bytes": 27254542,
+          "symlink_target": null
+        }
+      ],
+      "files": [
+        "model_0.pt",
+        "model_2600.pt",
+        "play_carry.py",
+        "playback-2600.log",
+        "playback.log"
+      ]
+    },
+    {
+      "path": "resmimic_squat/squat_4080_20261127_134725",
+      "bytes": 2856651282,
+      "checkpoint_count": 102,
+      "max_checkpoint_filename": 29500,
+      "checkpoints": [
+        {
+          "iteration_from_filename": 0,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_0.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 100,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_100.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 200,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_200.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 300,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_300.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 400,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_400.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 600,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_600.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 700,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_700.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 800,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_800.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 900,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_900.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_1000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1100,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_1100.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1200,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_1200.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1300,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_1300.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1400,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_1400.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_1500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1600,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_1600.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1700,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_1700.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1800,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_1800.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1900,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_1900.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 2000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_2000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 2100,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_2100.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 2200,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_2200.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 2300,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_2300.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 2400,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_2400.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 2600,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_2600.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 2800,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_2800.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 3000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_3000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 3200,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_3200.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 3400,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_3400.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 3600,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_3600.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 3800,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_3800.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 4000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_4000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 4200,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_4200.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 4400,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_4400.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 4600,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_4600.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 4800,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_4800.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 5000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_5000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 5200,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_5200.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 5400,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_5400.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 5600,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_5600.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 5800,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_5800.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 6000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_6000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 6200,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_6200.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 6400,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_6400.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 6600,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_6600.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 6800,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_6800.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 7000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_7000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 7200,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_7200.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 7400,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_7400.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 7600,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_7600.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 7800,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_7800.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 8000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_8000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 8200,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_8200.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 8400,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_8400.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 8600,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_8600.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 8800,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_8800.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 9000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_9000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 9200,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_9200.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 9400,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_9400.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 9600,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_9600.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 9800,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_9800.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 10000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_10000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 10500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_10500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 11000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_11000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 11500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_11500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 12000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_12000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 12500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_12500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 13000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_13000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 13500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_13500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 14000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_14000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 14500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_14500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 15000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_15000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 15500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_15500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 16000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_16000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 16500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_16500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 17000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_17000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 17500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_17500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 18000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_18000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 18500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_18500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 19000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_19000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 19500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_19500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 20000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_20000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 20500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_20500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 21000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_21000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 21500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_21500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 22000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_22000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 22500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_22500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 23000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_23000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 23500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_23500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 24000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_24000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 24500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_24500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 25000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_25000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 25500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_25500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 26000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_26000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 26500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_26500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 27000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_27000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 27500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_27500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 28000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_28000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 28500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_28500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 29000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_29000.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 29500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_29500.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        }
+      ],
+      "files": [
+        "live_rewards.py",
+        "model_0.pt",
+        "model_100.pt",
+        "model_1000.pt",
+        "model_10000.pt",
+        "model_10500.pt",
+        "model_1100.pt",
+        "model_11000.pt",
+        "model_11500.pt",
+        "model_1200.pt",
+        "model_12000.pt",
+        "model_12500.pt",
+        "model_1300.pt",
+        "model_13000.pt",
+        "model_13500.pt",
+        "model_1400.pt",
+        "model_14000.pt",
+        "model_14500.pt",
+        "model_1500.pt",
+        "model_15000.pt",
+        "model_15500.pt",
+        "model_1600.pt",
+        "model_16000.pt",
+        "model_16500.pt",
+        "model_1700.pt",
+        "model_17000.pt",
+        "model_17500.pt",
+        "model_1800.pt",
+        "model_18000.pt",
+        "model_18500.pt",
+        "model_1900.pt",
+        "model_19000.pt",
+        "model_19500.pt",
+        "model_200.pt",
+        "model_2000.pt",
+        "model_20000.pt",
+        "model_20500.pt",
+        "model_2100.pt",
+        "model_21000.pt",
+        "model_21500.pt",
+        "model_2200.pt",
+        "model_22000.pt",
+        "model_22500.pt",
+        "model_2300.pt",
+        "model_23000.pt",
+        "model_23500.pt",
+        "model_2400.pt",
+        "model_24000.pt",
+        "model_24500.pt",
+        "model_25000.pt",
+        "model_25500.pt",
+        "model_2600.pt",
+        "model_26000.pt",
+        "model_26500.pt",
+        "model_27000.pt",
+        "model_27500.pt",
+        "model_2800.pt",
+        "model_28000.pt",
+        "model_28500.pt",
+        "model_29000.pt",
+        "model_29500.pt",
+        "model_300.pt",
+        "model_3000.pt",
+        "model_3200.pt",
+        "model_3400.pt",
+        "model_3600.pt",
+        "model_3800.pt",
+        "model_400.pt",
+        "model_4000.pt",
+        "model_4200.pt",
+        "model_4400.pt",
+        "model_4600.pt",
+        "model_4800.pt",
+        "model_500.pt",
+        "model_5000.pt",
+        "model_5200.pt",
+        "model_5400.pt",
+        "model_5600.pt",
+        "model_5800.pt",
+        "model_600.pt",
+        "model_6000.pt",
+        "model_6200.pt",
+        "model_6400.pt",
+        "model_6600.pt",
+        "model_6800.pt",
+        "model_700.pt",
+        "model_7000.pt",
+        "model_7200.pt",
+        "model_7400.pt",
+        "model_7600.pt",
+        "model_7800.pt",
+        "model_800.pt",
+        "model_8000.pt",
+        "model_8200.pt",
+        "model_8400.pt",
+        "model_8600.pt",
+        "model_8800.pt",
+        "model_900.pt",
+        "model_9000.pt",
+        "model_9200.pt",
+        "model_9400.pt",
+        "model_9600.pt",
+        "model_9800.pt",
+        "play_squat.py",
+        "rewards.html",
+        "training.log"
+      ]
+    },
+    {
+      "path": "resmimic_squat/squat_4080_resume_20261129_154636",
+      "bytes": 299782582,
+      "checkpoint_count": 11,
+      "max_checkpoint_filename": 34999,
+      "checkpoints": [
+        {
+          "iteration_from_filename": 30000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_resume_20261129_154636/model_30000.pt",
+          "bytes": 27252962,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 30500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_resume_20261129_154636/model_30500.pt",
+          "bytes": 27252962,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 31000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_resume_20261129_154636/model_31000.pt",
+          "bytes": 27252962,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 31500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_resume_20261129_154636/model_31500.pt",
+          "bytes": 27252962,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 32000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_resume_20261129_154636/model_32000.pt",
+          "bytes": 27252962,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 32500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_resume_20261129_154636/model_32500.pt",
+          "bytes": 27252962,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 33000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_resume_20261129_154636/model_33000.pt",
+          "bytes": 27252962,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 33500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_resume_20261129_154636/model_33500.pt",
+          "bytes": 27252962,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 34000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_resume_20261129_154636/model_34000.pt",
+          "bytes": 27252962,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 34500,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_resume_20261129_154636/model_34500.pt",
+          "bytes": 27252962,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 34999,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_resume_20261129_154636/model_34999.pt",
+          "bytes": 27252962,
+          "symlink_target": null
+        }
+      ],
+      "files": [
+        "model_30000.pt",
+        "model_30500.pt",
+        "model_31000.pt",
+        "model_31500.pt",
+        "model_32000.pt",
+        "model_32500.pt",
+        "model_33000.pt",
+        "model_33500.pt",
+        "model_34000.pt",
+        "model_34500.pt",
+        "model_34999.pt"
+      ]
+    },
+    {
+      "path": "resmimic_squat/squat_4080_to60000_f8RBsoGI",
+      "bytes": 57067264,
+      "checkpoint_count": 2,
+      "max_checkpoint_filename": 30000,
+      "checkpoints": [
+        {
+          "iteration_from_filename": 29501,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_to60000_f8RBsoGI/resume_input/model_29501.pt",
+          "bytes": 27252450,
+          "symlink_target": "/home/ys/桌面/ResMimic/legged_gym/logs/resmimic_squat/squat_4080_20261127_134725/model_29500.pt"
+        },
+        {
+          "iteration_from_filename": 30000,
+          "relative_path": "legged_gym/logs/resmimic_squat/squat_4080_to60000_f8RBsoGI/model_30000.pt",
+          "bytes": 27252962,
+          "symlink_target": null
+        }
+      ],
+      "files": [
+        "live_rewards.py",
+        "model_30000.pt",
+        "rewards.html",
+        "training.log",
+        "resume_input/model_29501.pt"
+      ]
+    },
+    {
+      "path": "resmimic_suitcase/kneel_4080_20261119_175834",
+      "bytes": 54504900,
+      "checkpoint_count": 2,
+      "max_checkpoint_filename": 100,
+      "checkpoints": [
+        {
+          "iteration_from_filename": 0,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_4080_20261119_175834/model_0.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 100,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_4080_20261119_175834/model_100.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        }
+      ],
+      "files": [
+        "model_0.pt",
+        "model_100.pt"
+      ]
+    },
+    {
+      "path": "resmimic_suitcase/kneel_4080_fixed_20261119_181311",
+      "bytes": 275524902,
+      "checkpoint_count": 10,
+      "max_checkpoint_filename": 900,
+      "checkpoints": [
+        {
+          "iteration_from_filename": 0,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_4080_fixed_20261119_181311/model_0.pt",
+          "bytes": 27295458,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 100,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_4080_fixed_20261119_181311/model_100.pt",
+          "bytes": 27295458,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 200,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_4080_fixed_20261119_181311/model_200.pt",
+          "bytes": 27295458,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 300,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_4080_fixed_20261119_181311/model_300.pt",
+          "bytes": 27295458,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 400,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_4080_fixed_20261119_181311/model_400.pt",
+          "bytes": 27295458,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 500,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_4080_fixed_20261119_181311/model_500.pt",
+          "bytes": 27295458,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 600,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_4080_fixed_20261119_181311/model_600.pt",
+          "bytes": 27295458,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 700,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_4080_fixed_20261119_181311/model_700.pt",
+          "bytes": 27295458,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 800,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_4080_fixed_20261119_181311/model_800.pt",
+          "bytes": 27295458,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 900,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_4080_fixed_20261119_181311/model_900.pt",
+          "bytes": 27295458,
+          "symlink_target": null
+        }
+      ],
+      "files": [
+        "model_0.pt",
+        "model_100.pt",
+        "model_200.pt",
+        "model_300.pt",
+        "model_400.pt",
+        "model_500.pt",
+        "model_600.pt",
+        "model_700.pt",
+        "model_800.pt",
+        "model_900.pt",
+        "train.log"
+      ]
+    },
+    {
+      "path": "resmimic_suitcase/kneel_original_1000_20261119_200015",
+      "bytes": 277177531,
+      "checkpoint_count": 10,
+      "max_checkpoint_filename": 900,
+      "checkpoints": [
+        {
+          "iteration_from_filename": 0,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_1000_20261119_200015/model_0.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 100,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_1000_20261119_200015/model_100.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 200,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_1000_20261119_200015/model_200.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 300,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_1000_20261119_200015/model_300.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 400,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_1000_20261119_200015/model_400.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 500,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_1000_20261119_200015/model_500.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 600,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_1000_20261119_200015/model_600.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 700,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_1000_20261119_200015/model_700.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 800,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_1000_20261119_200015/model_800.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 900,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_1000_20261119_200015/model_900.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        }
+      ],
+      "files": [
+        "checkpoint-evaluation.json",
+        "dashboard.log",
+        "dashboard.pid",
+        "live_rewards.py",
+        "model_0.pt",
+        "model_100.pt",
+        "model_200.pt",
+        "model_300.pt",
+        "model_400.pt",
+        "model_500.pt",
+        "model_600.pt",
+        "model_700-replay.mp4",
+        "model_700.pt",
+        "model_800.pt",
+        "model_900.pt",
+        "rewards.html",
+        "rewards.url",
+        "run.json",
+        "train.log"
+      ]
+    },
+    {
+      "path": "resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949",
+      "bytes": 743587943,
+      "checkpoint_count": 27,
+      "max_checkpoint_filename": 2800,
+      "checkpoints": [
+        {
+          "iteration_from_filename": 0,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_0.pt",
+          "bytes": 27252450,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 100,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_100.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 200,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_200.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 300,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_300.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 400,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_400.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 500,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_500.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 600,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_600.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 700,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_700.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 800,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_800.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 900,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_900.pt",
+          "bytes": 27253050,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1000,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_1000.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1100,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_1100.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1200,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_1200.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1300,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_1300.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1400,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_1400.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1500,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_1500.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1600,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_1600.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1700,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_1700.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1800,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_1800.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 1900,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_1900.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 2000,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_2000.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 2100,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_2100.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 2200,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_2200.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 2300,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_2300.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 2400,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_2400.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 2600,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_2600.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 2800,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_3000_20261119_211949/model_2800.pt",
+          "bytes": 27253254,
+          "symlink_target": null
+        }
+      ],
+      "files": [
+        "live_rewards.py",
+        "model_0.pt",
+        "model_100.pt",
+        "model_1000.pt",
+        "model_1100.pt",
+        "model_1200.pt",
+        "model_1300.pt",
+        "model_1400.pt",
+        "model_1500.pt",
+        "model_1600.pt",
+        "model_1700.pt",
+        "model_1800.pt",
+        "model_1900.pt",
+        "model_200.pt",
+        "model_2000.pt",
+        "model_2100.pt",
+        "model_2200.pt",
+        "model_2300.pt",
+        "model_2400.pt",
+        "model_2600.pt",
+        "model_2800.pt",
+        "model_300.pt",
+        "model_400.pt",
+        "model_500.pt",
+        "model_600.pt",
+        "model_700.pt",
+        "model_800.pt",
+        "model_900.pt",
+        "rewards.html",
+        "rewards.url",
+        "run.json",
+        "train.log"
+      ]
+    },
+    {
+      "path": "resmimic_suitcase/kneel_original_unmasked_resume_20261120_150339",
+      "bytes": 275132212,
+      "checkpoint_count": 10,
+      "max_checkpoint_filename": 900,
+      "checkpoints": [
+        {
+          "iteration_from_filename": 0,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_resume_20261120_150339/model_0.pt",
+          "bytes": 27252962,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 100,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_resume_20261120_150339/model_100.pt",
+          "bytes": 27253562,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 200,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_resume_20261120_150339/model_200.pt",
+          "bytes": 27253562,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 300,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_resume_20261120_150339/model_300.pt",
+          "bytes": 27253562,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 400,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_resume_20261120_150339/model_400.pt",
+          "bytes": 27253562,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 500,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_resume_20261120_150339/model_500.pt",
+          "bytes": 27253562,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 600,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_resume_20261120_150339/model_600.pt",
+          "bytes": 27253562,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 700,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_resume_20261120_150339/model_700.pt",
+          "bytes": 27253562,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 800,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_resume_20261120_150339/model_800.pt",
+          "bytes": 27253562,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 900,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/kneel_original_unmasked_resume_20261120_150339/model_900.pt",
+          "bytes": 27253562,
+          "symlink_target": null
+        }
+      ],
+      "files": [
+        "live_rewards.py",
+        "model_0.pt",
+        "model_100.pt",
+        "model_200.pt",
+        "model_300.pt",
+        "model_400.pt",
+        "model_500.pt",
+        "model_600.pt",
+        "model_700.pt",
+        "model_800.pt",
+        "model_900.pt",
+        "rewards.html",
+        "rewards.url",
+        "run.json",
+        "train.log"
+      ]
+    },
+    {
+      "path": "resmimic_suitcase/suitcase_gpu5_optimized_20261120",
+      "bytes": 191018047,
+      "checkpoint_count": 7,
+      "max_checkpoint_filename": 43500,
+      "checkpoints": [
+        {
+          "iteration_from_filename": 0,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/suitcase_gpu5_optimized_20261120/model_0.pt",
+          "bytes": 27252962,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 500,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/suitcase_gpu5_optimized_20261120/model_500.pt",
+          "bytes": 27253562,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 12000,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/suitcase_gpu5_optimized_20261120/model_12000.pt",
+          "bytes": 27253970,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 14000,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/suitcase_gpu5_optimized_20261120/model_14000.pt",
+          "bytes": 27253970,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 23500,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/suitcase_gpu5_optimized_20261120/model_23500.pt",
+          "bytes": 27253970,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 38000,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/suitcase_gpu5_optimized_20261120/model_38000.pt",
+          "bytes": 27255258,
+          "symlink_target": null
+        },
+        {
+          "iteration_from_filename": 43500,
+          "relative_path": "legged_gym/logs/resmimic_suitcase/suitcase_gpu5_optimized_20261120/model_43500.pt",
+          "bytes": 27255258,
+          "symlink_target": null
+        }
+      ],
+      "files": [
+        "model_0.pt",
+        "model_12000.pt",
+        "model_14000.pt",
+        "model_23500.pt",
+        "model_38000.pt",
+        "model_43500.pt",
+        "model_500.pt",
+        "training-reward.html"
+      ]
+    },
+    {
+      "path": "videos_retarget/kneel_4080_fixed_20261119_181311",
+      "bytes": 2252368,
+      "checkpoint_count": 0,
+      "max_checkpoint_filename": null,
+      "checkpoints": [],
+      "files": [
+        "resmimic_suitcase-kneel_4080_fixed_20261119_181311.mp4"
+      ]
+    },
+    {
+      "path": "videos_retarget/kneel_original_1000_20261119_200015",
+      "bytes": 0,
+      "checkpoint_count": 0,
+      "max_checkpoint_filename": null,
+      "checkpoints": [],
+      "files": []
+    }
+  ],
+  "verified_checkpoints": [
+    {
+      "path": "legged_gym/logs/resmimic_squat/squat_4080_resume_20261129_154636/model_34999.pt",
+      "bytes": 27252962,
+      "sha256": "aee86c7cb5a44f8497aab6647da8464464d0091e2e15a0e48ad082173036e044",
+      "zip_crc_ok": true,
+      "known_fields_present_in_pickle": [
+        "infos",
+        "iter",
+        "model_state_dict",
+        "normalizer",
+        "optimizer_state_dict"
+      ]
+    },
+    {
+      "path": "legged_gym/logs/resmimic_carry/carry_box_gpu3_20261125/model_39000.pt",
+      "bytes": 27254746,
+      "sha256": "cb104176271283e0f4d1eb88b04daef8a78837592b5092d11a136bb8435dac8c",
+      "zip_crc_ok": true,
+      "known_fields_present_in_pickle": [
+        "infos",
+        "iter",
+        "model_state_dict",
+        "normalizer",
+        "optimizer_state_dict"
+      ]
+    },
+    {
+      "path": "legged_gym/logs/resmimic_suitcase/suitcase_gpu5_optimized_20261120/model_43500.pt",
+      "bytes": 27255258,
+      "sha256": "079ccdca4c3763652c065e9ca276fd2d72047dc560e3113d89e4b15a29b074f7",
+      "zip_crc_ok": true,
+      "known_fields_present_in_pickle": [
+        "infos",
+        "iter",
+        "model_state_dict",
+        "normalizer",
+        "optimizer_state_dict"
+      ]
+    },
+    {
+      "path": "legged_gym/assets/checkpoints/base_policy.pt",
+      "bytes": 3554385,
+      "sha256": "fd98a2af49b8c1b3e39a57b503272db0dacc0d56c7e68d1c8dddfbd9cb9d931c",
+      "zip_crc_ok": true,
+      "known_fields_present_in_pickle": [
+        "normalizer"
+      ]
+    }
+  ],
+  "transfer_status": "not_transferred_ssh_socket_blocked",
+  "laboratory_unique_runs_status": "not_inspected"
+}

@@ -20,6 +20,20 @@ from legged_gym.envs.base.legged_robot import euler_from_quaternion
 
 class G1HOI(G1MimicFuture):
     def __init__(self, cfg: G1HOICfg, sim_params, physics_engine, sim_device, headless):
+        env_cfg = cfg.env
+        if env_cfg.obs_type == 'student_future':
+            env_cfg.num_object_observations = 7 if env_cfg.nonblind else 0
+            if not env_cfg.nonblind:
+                env_cfg.future_object_obs_per_step = 0
+            if env_cfg.future_object_obs_per_step not in (0, 13):
+                raise ValueError("Expected 0 or 13 object reference values per future step.")
+            num_future_steps = len(env_cfg.tar_motion_steps_future)
+            env_cfg.n_future_obs = num_future_steps * env_cfg.n_future_obs_single
+            env_cfg.num_observations = (
+                env_cfg.n_obs_single * (env_cfg.history_len + 1)
+                + env_cfg.num_object_observations + env_cfg.n_future_obs
+                + num_future_steps * env_cfg.future_object_obs_per_step + env_cfg.n_masked_priv_info
+            )
         self.num_actors = cfg.env.num_actors
         self.all_actor_ids = torch.arange(self.num_actors * cfg.env.num_envs, device=sim_device, dtype=torch.int32).reshape(cfg.env.num_envs, self.num_actors)
         super().__init__(cfg, sim_params, physics_engine, sim_device, headless)
@@ -32,6 +46,24 @@ class G1HOI(G1MimicFuture):
                                     motion_smooth=self.cfg.motion.motion_smooth)
         return
 
+    def get_base_policy_observations(self, obs):
+        """Project the HOI observation to the pretrained robot-only policy input."""
+        cfg = self.cfg.env
+        if not cfg.nonblind:
+            return obs
+
+        history_end = cfg.n_obs_single * (cfg.history_len + 1)
+        robot_future_start = history_end + cfg.num_object_observations
+        robot_future_end = robot_future_start + cfg.n_future_obs
+        object_future_end = robot_future_end + len(cfg.tar_motion_steps_future) * cfg.future_object_obs_per_step
+        return torch.cat((obs[:, :history_end], obs[:, robot_future_start:robot_future_end],
+                          obs[:, object_future_end:]), dim=-1)
+
+    def _get_future_object_obs(self, visibility):
+        motion_ids, times = self._get_reference_query(self._tar_motion_steps_future)
+        object_obs = self._motion_lib.calc_object_motion_frame(motion_ids, times)
+        object_obs = object_obs.reshape(*visibility.shape, self.cfg.env.future_object_obs_per_step)
+        return object_obs.masked_fill_(~visibility.unsqueeze(-1), 0.0)
 
     def _reset_ref_motion(self, env_ids, motion_ids=None):
         n = len(env_ids)
@@ -624,8 +656,10 @@ class G1HOI(G1MimicFuture):
                 obs_components.append(self.object_root_states[:, :7]) # TODO: add noise?
             
             if future_obs is not None:
-                future_obs_flat = future_obs.view(self.num_envs, -1)
-                obs_components.append(future_obs_flat)
+                obs_components.append(future_obs.flatten(1))
+                if self.cfg.env.future_object_obs_per_step and future_obs.ndim == 3:
+                    visibility = future_obs[..., -1].bool()
+                    obs_components.append(self._get_future_object_obs(visibility).flatten(1))
             
             if self.use_masked_priv_info and masked_motion_state_obs.shape[1] > 0:
                 obs_components.append(masked_motion_state_obs)

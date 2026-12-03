@@ -122,8 +122,8 @@ def convert_to_jit(args):
     n_masked_priv_info = 12 if use_masked_priv_info else 0  # motion state (9) + mask indicators (3)
     # Motion state: 3 lin_vel + 3 root_xyz + 3 root_rpy = 9 dims
     
-    # Total observation size
-    num_observations = n_obs_single * (history_len + 1) + 7 + num_future_observations + n_masked_priv_info  # 127 * 11 + 360 + 12 = 1769
+    # Both residual layouts receive the object pose in the full observation.
+    object_pose_size = 7
     
     # Network architecture parameters
     motion_latent_dim = 128
@@ -131,6 +131,28 @@ def convert_to_jit(args):
     history_latent_dim = 128
     actor_hidden_dims = [512, 512, 256, 128]
     activation = 'silu'
+
+    device = torch.device('cpu')
+    cprint(f"Loading model from: {ckpt_path}", "green")
+    ac_state_dict = torch.load(ckpt_path, map_location=device, weights_only=False)
+    model_state = ac_state_dict['model_state_dict']
+
+    # A legacy actor has no separate pose inputs in its first layer.
+    input_size_without_pose = n_obs_single + motion_latent_dim + history_latent_dim + future_latent_dim
+    actor_input_size = model_state['actor.actor_backbone.0.weight'].shape[1]
+    num_object_observations = actor_input_size - input_size_without_pose
+    if num_object_observations not in (0, object_pose_size):
+        raise ValueError(f"Unexpected residual Actor input size: {actor_input_size}")
+
+    future_encoder_width = model_state['actor.future_encoder.encoder.0.weight'].shape[1]
+    future_width_per_step, remainder = divmod(future_encoder_width, num_future_steps)
+    future_object_obs_per_step = future_width_per_step - (n_future_obs_single - 1)
+    if remainder or future_object_obs_per_step not in (0, 13):
+        raise ValueError(f"Unexpected residual future encoder input size: {future_encoder_width}")
+    num_observations = (
+        n_obs_single * (history_len + 1) + object_pose_size + num_future_observations
+        + num_future_steps * future_object_obs_per_step + n_masked_priv_info
+    )
     
     print(f"G1 Student Future Policy Configuration:")
     print(f"  Robot: {robot_name}")
@@ -139,6 +161,8 @@ def convert_to_jit(args):
     print(f"  Motion observations: {num_motion_observations}")
     print(f"  Proprioceptive observations: {num_priop_observations}")
     print(f"  Future observations: {num_future_observations}")
+    print(f"  Object reference values per future step: {future_object_obs_per_step}")
+    print(f"  Separate object pose inputs: {num_object_observations}")
     print(f"  Masked priv info: {n_masked_priv_info} (enabled: {use_masked_priv_info})")
     print(f"  Single obs size: {n_obs_single}")
     print(f"  Total observations: {num_observations}")
@@ -147,13 +171,14 @@ def convert_to_jit(args):
     print(f"  History latent dim: {history_latent_dim}")
     print("")
     
-    device = torch.device('cpu')
     policy = HardwareStudentFutureNN(
         num_observations=num_observations,
         num_motion_observations=num_motion_observations,
         num_priop_observations=num_priop_observations,
         num_motion_steps=num_motion_steps,
+        num_object_observations=num_object_observations,
         num_future_observations=num_future_observations,
+        future_object_obs_per_step=future_object_obs_per_step,
         num_future_steps=num_future_steps,
         motion_latent_dim=motion_latent_dim,
         future_latent_dim=future_latent_dim,
@@ -166,12 +191,7 @@ def convert_to_jit(args):
         tanh_encoder_output=False
     ).to(device)
 
-    # Load trained model
-    cprint(f"Loading model from: {ckpt_path}", "green")
-    
-    # Load with weights_only=False to avoid the warning for now
-    ac_state_dict = torch.load(ckpt_path, map_location=device, weights_only=False)
-    policy.load_state_dict(ac_state_dict['model_state_dict'], strict=False)
+    policy.load_state_dict(model_state, strict=False)
     policy.load_normalizer(ac_state_dict['normalizer'])
     
     policy = policy.to(device)

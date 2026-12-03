@@ -1,0 +1,292 @@
+diff --git a/legged_gym/legged_gym/envs/g1/g1_hoi.py b/legged_gym/legged_gym/envs/g1/g1_hoi.py
+index faa183a..ff18979 100644
+--- a/legged_gym/legged_gym/envs/g1/g1_hoi.py
++++ b/legged_gym/legged_gym/envs/g1/g1_hoi.py
+@@ -691,7 +691,7 @@ class G1HOI(G1MimicFuture):
+         motion_end = self.episode_length_buf * self.dt >= self._motion_lib.get_motion_length(self._motion_ids)
+         self.reset_buf |= height_cutoff
+ 
+-        # check object far termination
++        # check o bject far termination
+         if self.cfg.rewards.termination_when_object_far:
+             obj_rot = self.object_root_states[:, 3:7]
+             object_points = self.object_points.unsqueeze(0).repeat(self.num_envs, 1, 1)
+diff --git a/legged_gym/legged_gym/envs/g1/g1_hoi_config.py b/legged_gym/legged_gym/envs/g1/g1_hoi_config.py
+index 574ed71..b699bcd 100644
+--- a/legged_gym/legged_gym/envs/g1/g1_hoi_config.py
++++ b/legged_gym/legged_gym/envs/g1/g1_hoi_config.py
+@@ -13,10 +13,9 @@ class G1HOICfg(G1MimicStuFutureCfg):
+ 
+         num_actors = 2
+         nonblind = True
+-        num_object_observations = 7 if nonblind else 0
+         n_proprio = G1MimicStuFutureCfg.env.n_proprio
+         n_obs_single = G1MimicStuFutureCfg.env.n_mimic_obs + n_proprio
+-        num_observations = G1MimicStuFutureCfg.env.num_observations + num_object_observations
++        num_observations = n_obs_single * (G1MimicStuFutureCfg.env.history_len + 1) + (7 if nonblind else 0) + G1MimicStuFutureCfg.env.n_future_obs + G1MimicStuFutureCfg.env.n_masked_priv_info
+         n_priv_obs_single = G1MimicStuFutureCfg.env.n_priv_mimic_obs + n_proprio + G1MimicStuFutureCfg.env.n_priv_info
+         num_privileged_obs = n_priv_obs_single  
+ 
+@@ -86,7 +85,7 @@ class G1HOICfg(G1MimicStuFutureCfg):
+ 
+ class G1HOICfgDAgger(G1MimicStuFutureCfgDAgger):
+     class runner(G1MimicStuFutureCfgDAgger.runner):
+-        max_iterations = 500_000
++        max_iterations = 50_000
+         save_interval = 100
+ 
+     class policy(G1MimicStuFutureCfgDAgger.policy):
+@@ -97,5 +96,5 @@ class G1HOICfgDAgger(G1MimicStuFutureCfgDAgger):
+         final_layer_gain = 0.01
+         base_policy_path = f"{LEGGED_GYM_ROOT_DIR}/assets/checkpoints/base_policy.pt"
+         nonblind = G1HOICfg.env.nonblind
+-        num_object_observations = G1HOICfg.env.num_object_observations
++        num_object_observations = 7 if nonblind else 0
+         n_obs_single = G1HOICfg.env.n_obs_single
+diff --git a/legged_gym/legged_gym/envs/g1/g1_mimic_future.py b/legged_gym/legged_gym/envs/g1/g1_mimic_future.py
+index 24bec8e..3925ff9 100644
+--- a/legged_gym/legged_gym/envs/g1/g1_mimic_future.py
++++ b/legged_gym/legged_gym/envs/g1/g1_mimic_future.py
+@@ -660,4 +660,4 @@ class G1MimicFuture(G1MimicDistill):
+             masking_info = self.get_masking_info()
+             print(f"[Masking Info] Iteration {iteration}: {masking_info}")
+         except Exception as e:
+-            print(f"Error logging masking info: {e}")
+\ No newline at end of file
++            print(f"Error logging masking info: {e}")
+diff --git a/legged_gym/legged_gym/scripts/play.py b/legged_gym/legged_gym/scripts/play.py
+index cc40bd6..1f3f35f 100644
+--- a/legged_gym/legged_gym/scripts/play.py
++++ b/legged_gym/legged_gym/scripts/play.py
+@@ -228,4 +228,4 @@ def play(args):
+ if __name__ == '__main__':
+     args = get_args()
+     # args.headless = True
+-    play(args)
+\ No newline at end of file
++    play(args)
+diff --git a/legged_gym/legged_gym/scripts/play_residual.py b/legged_gym/legged_gym/scripts/play_residual.py
+index 63b8f8a..388011d 100644
+--- a/legged_gym/legged_gym/scripts/play_residual.py
++++ b/legged_gym/legged_gym/scripts/play_residual.py
+@@ -243,4 +243,4 @@ def play(args):
+ if __name__ == '__main__':
+     args = get_args()
+     # args.headless = True
+-    play(args)
+\ No newline at end of file
++    play(args)
+diff --git a/legged_gym/legged_gym/scripts/save_jit.py b/legged_gym/legged_gym/scripts/save_jit.py
+index 9d9be6e..b1207c3 100644
+--- a/legged_gym/legged_gym/scripts/save_jit.py
++++ b/legged_gym/legged_gym/scripts/save_jit.py
+@@ -122,9 +122,8 @@ def convert_to_jit(args):
+     n_masked_priv_info = 12 if use_masked_priv_info else 0  # motion state (9) + mask indicators (3)
+     # Motion state: 3 lin_vel + 3 root_xyz + 3 root_rpy = 9 dims
+     
+-    # The residual environment supplies the suitcase position and quaternion.
+-    object_pose_size = 7
+-    num_observations = n_obs_single * (history_len + 1) + object_pose_size + num_future_observations + n_masked_priv_info
++    # Total observation size
++    num_observations = n_obs_single * (history_len + 1) + 7 + num_future_observations + n_masked_priv_info  # 127 * 11 + 360 + 12 = 1769
+     
+     # Network architecture parameters
+     motion_latent_dim = 128
+@@ -149,23 +148,12 @@ def convert_to_jit(args):
+     print("")
+     
+     device = torch.device('cpu')
+-    cprint(f"Loading model from: {ckpt_path}", "green")
+-    ac_state_dict = torch.load(ckpt_path, map_location=device, weights_only=False)
+-    model_state_dict = ac_state_dict['model_state_dict']
+-
+-    # Legacy residual checkpoints have no dedicated object pose inputs in the actor backbone.
+-    input_size_without_object = n_obs_single + motion_latent_dim + future_latent_dim + history_latent_dim
+-    actor_input_size = model_state_dict['actor.actor_backbone.0.weight'].shape[1]
+-    num_object_observations = actor_input_size - input_size_without_object
+-    if num_object_observations not in (0, object_pose_size):
+-        raise ValueError(f"Unexpected residual actor input size: {actor_input_size}")
+-
+     policy = HardwareStudentFutureNN(
+         num_observations=num_observations,
++        num_object_observations=7,
+         num_motion_observations=num_motion_observations,
+         num_priop_observations=num_priop_observations,
+         num_motion_steps=num_motion_steps,
+-        num_object_observations=num_object_observations,
+         num_future_observations=num_future_observations,
+         num_future_steps=num_future_steps,
+         motion_latent_dim=motion_latent_dim,
+@@ -179,7 +167,12 @@ def convert_to_jit(args):
+         tanh_encoder_output=False
+     ).to(device)
+ 
+-    policy.load_state_dict(model_state_dict, strict=False)
++    # Load trained model
++    cprint(f"Loading model from: {ckpt_path}", "green")
++    
++    # Load with weights_only=False to avoid the warning for now
++    ac_state_dict = torch.load(ckpt_path, map_location=device, weights_only=False)
++    policy.load_state_dict(ac_state_dict['model_state_dict'], strict=False)
+     policy.load_normalizer(ac_state_dict['normalizer'])
+     
+     policy = policy.to(device)
+diff --git a/rsl_rl/rsl_rl/modules/actor_critic_future.py b/rsl_rl/rsl_rl/modules/actor_critic_future.py
+index 155df36..2519dc0 100644
+--- a/rsl_rl/rsl_rl/modules/actor_critic_future.py
++++ b/rsl_rl/rsl_rl/modules/actor_critic_future.py
+@@ -113,10 +113,9 @@ class ActorFuture(nn.Module):
+                  future_dropout=0.1,
+                  temporal_embedding_dim=64,
+                  tanh_encoder_output=False, 
+-                 final_layer_gain=0.1,
+-                 num_object_observations=0, **kwargs):
++                 final_layer_gain=0.1, num_object_observations=0, **kwargs):
+         """
+-        Observation order: motion, proprioception, history, optional object pose, future motion.
++        observation structure: motion_obs, priop_obs, history_obs, optional object pose, future_obs
+         """
+         super().__init__()
+         self.num_observations = num_observations
+@@ -165,8 +164,7 @@ class ActorFuture(nn.Module):
+         
+         # Main actor network
+         input_dim = (motion_latent_dim + self.num_single_motion_observations + 
+-                    self.num_single_priop_observations + history_latent_dim +
+-                    future_latent_dim + self.num_object_observations)
++                    self.num_single_priop_observations + history_latent_dim + future_latent_dim)
+         
+         actor_layers = []
+         first_layer = nn.Linear(input_dim, actor_hidden_dims[0])
+@@ -198,7 +196,7 @@ class ActorFuture(nn.Module):
+         self.actor_backbone = nn.Sequential(*actor_layers)
+ 
+     def forward(self, obs, hist_encoding: bool = False):
+-        # Parse observations in the order provided by the environment.
++        # Parse observations based on structure: current + history + future
+         # current = motion + priop
+         current_size = self.num_motion_observations + self.num_priop_observations
+         
+@@ -213,8 +211,8 @@ class ActorFuture(nn.Module):
+         history_end = history_start + history_size
+         history_obs = obs[:, history_start:history_end]
+         
++        # Extract future observations (excluding any additional components like masked_priv_info)
+         future_start = history_end + self.num_object_observations
+-        object_obs = obs[:, history_end:future_start]
+         future_end = future_start + self.num_future_observations
+         future_obs = obs[:, future_start:future_end]
+         
+@@ -237,8 +235,7 @@ class ActorFuture(nn.Module):
+             priop_obs, 
+             motion_latent, 
+             history_latent, 
+-            future_latent,
+-            object_obs,
++            future_latent
+         ], dim=1)
+         
+         backbone_output = self.actor_backbone(backbone_input)
+@@ -284,7 +281,7 @@ class ActorCriticFuture(nn.Module):
+         activation_fn = get_activation(activation)
+         
+         # Calculate future motion dimensions based on environment config
+-        # Observation structure: current + history [+ object pose] + future [+ masked_priv_info]
++        # Observation structure: current + history + future [+ masked_priv_info]
+         # current = motion + priop
+         # history = (motion + priop) * history_steps
+         # future = future_observations
+@@ -298,9 +295,7 @@ class ActorCriticFuture(nn.Module):
+             num_future_observations = kwargs['num_future_observations']
+             print(f"ActorCriticFuture: Using explicit num_future_observations = {num_future_observations}")
+         else:
+-            num_future_observations = max(
+-                0, num_observations - expected_current_size - expected_history_size - num_object_observations
+-            )
++            num_future_observations = max(0, num_observations - expected_current_size - expected_history_size - num_object_observations)
+             print(f"ActorCriticFuture: Calculated num_future_observations = {num_future_observations}")
+         
+         # Get future steps from kwargs if available, otherwise use default
+diff --git a/rsl_rl/rsl_rl/runners/on_policy_dagger_runner.py b/rsl_rl/rsl_rl/runners/on_policy_dagger_runner.py
+index 858c1d3..fed53ef 100644
+--- a/rsl_rl/rsl_rl/runners/on_policy_dagger_runner.py
++++ b/rsl_rl/rsl_rl/runners/on_policy_dagger_runner.py
+@@ -71,6 +71,9 @@ class PPORes_BasePolicy(torch.nn.Module):
+     def __init__(self, base_policy_path, device):
+         super().__init__()
+         self.base_policy = torch.jit.load(base_policy_path, map_location=device)
++        self.base_policy.eval()
++        for parameter in self.base_policy.parameters():
++            parameter.requires_grad_(False)
+     
+     def forward(self, obs):
+         with torch.no_grad():
+@@ -551,4 +554,4 @@ class OnPolicyDaggerRunner:
+         self.teacher_actor_critic.eval() # switch to evaluation mode (dropout for example)
+         if device is not None:
+             self.teacher_actor_critic.to(device)
+-        return self.teacher_actor_critic.act_inference
+\ No newline at end of file
++        return self.teacher_actor_critic.act_inference
+diff --git a/rsl_rl/tests/test_actor_critic_future.py b/rsl_rl/tests/test_actor_critic_future.py
+deleted file mode 100644
+index e29e6d4..0000000
+--- a/rsl_rl/tests/test_actor_critic_future.py
++++ /dev/null
+@@ -1,56 +0,0 @@
+-import unittest
+-
+-import torch
+-
+-from rsl_rl.modules.actor_critic_future import ActorCriticFuture
+-
+-
+-class ActorCriticFutureTest(unittest.TestCase):
+-    def test_object_pose_keeps_future_reference_frames_aligned(self):
+-        batch_size = 2
+-        motion_size = 35
+-        proprioception_size = 92
+-        history_steps = 10
+-        future_steps = 10
+-        action_size = 29
+-        latent_size = 128
+-        future_frame_size = 36
+-
+-        current_size = motion_size + proprioception_size
+-        current_and_history = torch.zeros(batch_size, current_size * (1 + history_steps))
+-        future_frames = torch.arange(batch_size * future_steps * future_frame_size, dtype=torch.float32)
+-        future_frames = future_frames.view(batch_size, future_steps, future_frame_size)
+-        masked_privileged_info = torch.full((batch_size, 12), -2.0)
+-
+-        for object_size in (0, 7):
+-            with self.subTest(object_size=object_size):
+-                object_pose = torch.full((batch_size, object_size), -1.0)
+-                observations = torch.cat(
+-                    (current_and_history, object_pose, future_frames.flatten(1), masked_privileged_info), dim=1
+-                )
+-                policy = ActorCriticFuture(
+-                    num_observations=observations.shape[1],
+-                    num_critic_observations=current_size,
+-                    num_motion_observations=motion_size,
+-                    num_motion_steps=1,
+-                    num_priop_observations=proprioception_size,
+-                    num_history_steps=history_steps,
+-                    num_actions=action_size,
+-                    motion_latent_dim=latent_size,
+-                    history_latent_dim=latent_size,
+-                    future_latent_dim=latent_size,
+-                    num_object_observations=object_size,
+-                    num_future_steps=future_steps,
+-                    num_future_observations=future_frames[0].numel(),
+-                ).eval()
+-
+-                future_inputs = []
+-                backbone_inputs = []
+-                policy.actor.future_encoder.register_forward_pre_hook(lambda _, args: future_inputs.append(args[0]))
+-                policy.actor.actor_backbone.register_forward_pre_hook(lambda _, args: backbone_inputs.append(args[0]))
+-                with torch.inference_mode():
+-                    actions = policy.act_inference(observations)
+-
+-                torch.testing.assert_close(future_inputs[0], future_frames)
+-                torch.testing.assert_close(backbone_inputs[0][:, current_size + 3 * latent_size:], object_pose)
+-                self.assertEqual(actions.shape, (batch_size, action_size))

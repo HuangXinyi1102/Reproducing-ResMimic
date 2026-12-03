@@ -95,6 +95,11 @@ class G1MimicFuture(G1MimicDistill):
             print(f"Future motion enabled with {len(self._tar_motion_steps_future)} future frames")
             print(f"Future steps: {self._tar_motion_steps_future.tolist()}")
 
+    def _get_reference_query(self, steps):
+        times = steps * self.dt + self._get_motion_times().unsqueeze(-1)
+        motion_ids = self._motion_ids.unsqueeze(-1).expand_as(times)
+        return motion_ids.flatten(), times.flatten()
+
     def _get_unified_motion_data(self):
         """Get unified motion data for both privileged and future frames in a single sampling call.
         Returns processed motion data that can be used by both _get_mimic_obs and _get_future_motion_obs.
@@ -113,11 +118,7 @@ class G1MimicFuture(G1MimicDistill):
         assert total_steps > 0, "Invalid number of target observation steps"
         
         # Single motion sampling call for all time steps
-        motion_times = self._get_motion_times().unsqueeze(-1)
-        obs_motion_times = all_steps * self.dt + motion_times
-        motion_ids_tiled = torch.broadcast_to(self._motion_ids.unsqueeze(-1), obs_motion_times.shape)
-        motion_ids_tiled = motion_ids_tiled.flatten()
-        obs_motion_times = obs_motion_times.flatten()
+        motion_ids_tiled, obs_motion_times = self._get_reference_query(all_steps)
         
         root_pos, root_rot, root_vel, root_ang_vel, dof_pos, dof_vel, body_pos, root_pos_delta_local, root_rot_delta_local = \
             self._motion_lib.calc_motion_frame(motion_ids_tiled, obs_motion_times)
@@ -276,18 +277,15 @@ class G1MimicFuture(G1MimicDistill):
                 
             self.future_mask = final_mask
         
-        # Apply masking to observations
-        masked_future_obs = future_obs.clone()
-        
-        # Zero out masked frames
         if self.curriculum_masking or self.temporal_dropout or (self.evaluation_mode and self.force_full_masking):
-            masked_future_obs[~self.future_mask] = 0.0
-            
-            # Add masking indicator as additional feature
-            masking_indicator = self.future_mask.float().unsqueeze(-1)  # (num_envs, num_future_steps, 1)
-            masked_future_obs = torch.cat([masked_future_obs, masking_indicator], dim=-1)
-        
-        return masked_future_obs
+            future_obs = future_obs.clone()
+            future_obs[~self.future_mask] = 0.0
+        else:
+            self.future_mask.fill_(True)
+
+        # The encoder expects one validity flag per frame in every masking mode.
+        masking_indicator = self.future_mask.to(dtype=future_obs.dtype).unsqueeze(-1)
+        return torch.cat([future_obs, masking_indicator], dim=-1)
 
     def _get_masked_motion_state_obs(self):
         """Get masked motion state as student observation input"""

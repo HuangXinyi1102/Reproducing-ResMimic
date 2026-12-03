@@ -1,0 +1,18 @@
+# Training dependencies matched to the existing local environment where practical.
+# PyTorch and torchvision are installed separately from the official cu121 index.
+numpy==1.23.0
+scipy==1.10.1
+matplotlib==3.7.5
+trimesh==4.12.2
+wandb==0.24.2
+tqdm==4.70.1
+rich==14.3.4
+termcolor==2.4.0
+pydelatin==0.2.8
+pyfqmr==0.5.0
+PyYAML==6.0.3
+dill==0.4.0
+imageio==2.35.1
+ninja==1.13.2
+pytorch-kinematics==0.7.6
+opencv-python==4.11.0.86

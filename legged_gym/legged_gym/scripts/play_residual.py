@@ -77,29 +77,6 @@ def set_play_cfg(env_cfg):
         env_cfg.env.evaluation_mode = True
         env_cfg.env.force_full_masking = True
 
-# def full_obs_to_base_obs(env_cfg, obs):
-#     if not env_cfg.env.nonblind:
-#         return obs
-#     n_obs_single = env_cfg.env.n_obs_single
-#     assert n_obs_single == 134
-#     history_len = env_cfg.env.history_len
-#     current_obs = obs[:, :n_obs_single-7]
-#     history_obs = obs[:, n_obs_single:(history_len+1)*n_obs_single].reshape(env_cfg.env.num_envs, history_len, n_obs_single)[..., :n_obs_single-7].reshape(env_cfg.env.num_envs, -1)
-#     future_obs = obs[:, (history_len+1)*n_obs_single:]
-#     base_obs = torch.cat([current_obs, history_obs, future_obs], dim=-1)
-#     return base_obs
-
-def full_obs_to_base_obs(env_cfg, obs):
-    if not env_cfg.env.nonblind:
-        return obs
-    n_obs_single = env_cfg.env.n_obs_single
-    history_len = env_cfg.env.history_len
-    current_obs = obs[:, :n_obs_single]
-    history_obs = obs[:, n_obs_single:(history_len+1)*n_obs_single]
-    future_obs = obs[:, (history_len+1)*n_obs_single+7:]
-    base_obs = torch.cat([current_obs, history_obs, future_obs], dim=-1)
-    return base_obs
-
 def play(args):
     faulthandler.enable()
     log_pth = "../../logs/{}/".format(args.proj_name) + args.exptid
@@ -201,15 +178,15 @@ def play(args):
     traj_length = 400
 
     for i in tqdm(range(traj_length)):
+        obs = obs.detach()
+        base_actions = base_policy_jit(env.get_base_policy_observations(obs))
         if args.use_jit:
-            base_actions = base_policy_jit(full_obs_to_base_obs(env_cfg, obs.detach()))
-            actions = policy_jit(obs.detach()) + base_actions
+            actions = policy_jit(obs) + base_actions
         else:
             if if_normalize and normalizer is not None:
-                normalized_obs = normalizer.normalize(obs.detach())
+                normalized_obs = normalizer.normalize(obs)
             else:
-                normalized_obs = obs.detach()
-            base_actions = base_policy_jit(full_obs_to_base_obs(env_cfg, obs.detach()))
+                normalized_obs = obs
             actions = policy(normalized_obs, hist_encoding=True) + base_actions
             
         if "AMP" in env.__class__.__name__:

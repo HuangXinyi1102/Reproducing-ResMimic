@@ -144,6 +144,16 @@ class OnPolicyDaggerRunner:
                                         num_actions=self.env.num_actions,
                                         **self.policy_cfg).to(self.device)
         elif "Future" in self.cfg["policy_class_name"]:
+            future_policy_cfg = dict(self.policy_cfg)
+            env_cfg = self.env.cfg.env
+            if hasattr(env_cfg, "future_object_obs_per_step"):
+                future_policy_cfg.update(
+                    future_object_obs_per_step=env_cfg.future_object_obs_per_step,
+                    num_future_steps=len(env_cfg.tar_motion_steps_future),
+                    num_future_observations=env_cfg.n_future_obs,
+                )
+                if not env_cfg.nonblind:
+                    future_policy_cfg["num_object_observations"] = 0
             actor_critic = policy_class(num_observations=self.env.num_obs,
                                         num_critic_observations=self.env.num_privileged_obs,
                                         num_motion_observations=self.env.cfg.env.n_mimic_obs,
@@ -151,7 +161,7 @@ class OnPolicyDaggerRunner:
                                         num_priop_observations=self.env.cfg.env.n_proprio,
                                         num_history_steps=self.env.cfg.env.history_len,
                                         num_actions=self.env.num_actions,
-                                        **self.policy_cfg).to(self.device)
+                                        **future_policy_cfg).to(self.device)
         else:
             actor_critic = policy_class(num_observations=self.env.num_obs,
                                         num_critic_observations=self.env.num_privileged_obs,
@@ -222,6 +232,8 @@ class OnPolicyDaggerRunner:
     #     return base_obs
 
     def full_obs_to_base_obs(self, obs):
+        if hasattr(self.env, "get_base_policy_observations"):
+            return self.env.get_base_policy_observations(obs)
         if not self.policy_cfg["nonblind"]:
             return obs
         n_obs_single = self.policy_cfg["n_obs_single"]
