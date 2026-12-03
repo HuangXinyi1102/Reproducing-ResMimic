@@ -114,6 +114,7 @@ def main():
     restore_config(env_cfg, provenance["env_cfg"])
     # The saved office policy uses the original full observation without object references.
     env_cfg.env.future_object_obs_per_step = 0
+    env_cfg.env.history_object_obs_per_step = 0
     configure_carry_scene(env_cfg, LEGGED_GYM_ROOT_DIR)
     check_carry_assets(env_cfg, LEGGED_GYM_ROOT_DIR)
     env_cfg.env.num_envs = 1

@@ -122,7 +122,7 @@ def convert_to_jit(args):
     n_masked_priv_info = 12 if use_masked_priv_info else 0  # motion state (9) + mask indicators (3)
     # Motion state: 3 lin_vel + 3 root_xyz + 3 root_rpy = 9 dims
     
-    # Both residual layouts receive the object pose in the full observation.
+    # The full HOI observation includes the current object pose.
     object_pose_size = 7
     
     # Network architecture parameters
@@ -149,15 +149,22 @@ def convert_to_jit(args):
     future_object_obs_per_step = future_width_per_step - (n_future_obs_single - 1)
     if remainder or future_object_obs_per_step not in (0, 13):
         raise ValueError(f"Unexpected residual future encoder input size: {future_encoder_width}")
+
+    history_encoder_width = model_state['actor.history_encoder.encoder.0.weight'].shape[1]
+    history_object_obs_per_step = history_encoder_width - n_obs_single
+    if history_object_obs_per_step not in (0, 13):
+        raise ValueError(f"Unexpected residual history encoder input size: {history_encoder_width}")
     num_observations = (
         n_obs_single * (history_len + 1) + object_pose_size + num_future_observations
-        + num_future_steps * future_object_obs_per_step + n_masked_priv_info
+        + num_future_steps * future_object_obs_per_step
+        + history_len * history_object_obs_per_step + n_masked_priv_info
     )
     
     print(f"G1 Student Future Policy Configuration:")
     print(f"  Robot: {robot_name}")
     print(f"  Actions: {num_actions}")
     print(f"  History length: {history_len}")
+    print(f"  Object reference values per history step: {history_object_obs_per_step}")
     print(f"  Motion observations: {num_motion_observations}")
     print(f"  Proprioceptive observations: {num_priop_observations}")
     print(f"  Future observations: {num_future_observations}")
@@ -179,6 +186,7 @@ def convert_to_jit(args):
         num_object_observations=num_object_observations,
         num_future_observations=num_future_observations,
         future_object_obs_per_step=future_object_obs_per_step,
+        history_object_obs_per_step=history_object_obs_per_step,
         num_future_steps=num_future_steps,
         motion_latent_dim=motion_latent_dim,
         future_latent_dim=future_latent_dim,

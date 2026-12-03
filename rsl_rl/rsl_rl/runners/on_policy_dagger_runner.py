@@ -149,6 +149,7 @@ class OnPolicyDaggerRunner:
             if hasattr(env_cfg, "future_object_obs_per_step"):
                 future_policy_cfg.update(
                     future_object_obs_per_step=env_cfg.future_object_obs_per_step,
+                    history_object_obs_per_step=getattr(env_cfg, "history_object_obs_per_step", 0),
                     num_future_steps=len(env_cfg.tar_motion_steps_future),
                     num_future_observations=env_cfg.n_future_obs,
                 )

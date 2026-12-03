@@ -14,8 +14,9 @@ class G1HOICfg(G1MimicStuFutureCfg):
         num_actors = 2
         nonblind = True
         num_object_observations = 7 if nonblind else 0
-        # Reference position, quaternion, linear velocity and angular velocity per future step.
+        # Reference position, quaternion, linear velocity and angular velocity per step.
         future_object_obs_per_step = 13 if nonblind else 0
+        history_object_obs_per_step = 13 if nonblind else 0
         n_proprio = G1MimicStuFutureCfg.env.n_proprio
         n_obs_single = G1MimicStuFutureCfg.env.n_mimic_obs + n_proprio
         num_observations = (
@@ -23,6 +24,7 @@ class G1HOICfg(G1MimicStuFutureCfg):
             + num_object_observations
             + G1MimicStuFutureCfg.env.n_future_obs
             + len(G1MimicStuFutureCfg.env.tar_motion_steps_future) * future_object_obs_per_step
+            + G1MimicStuFutureCfg.env.history_len * history_object_obs_per_step
             + G1MimicStuFutureCfg.env.n_masked_priv_info
         )
         n_priv_obs_single = G1MimicStuFutureCfg.env.n_priv_mimic_obs + n_proprio + G1MimicStuFutureCfg.env.n_priv_info

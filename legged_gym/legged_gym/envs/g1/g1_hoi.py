@@ -25,18 +25,25 @@ class G1HOI(G1MimicFuture):
             env_cfg.num_object_observations = 7 if env_cfg.nonblind else 0
             if not env_cfg.nonblind:
                 env_cfg.future_object_obs_per_step = 0
+                env_cfg.history_object_obs_per_step = 0
             if env_cfg.future_object_obs_per_step not in (0, 13):
                 raise ValueError("Expected 0 or 13 object reference values per future step.")
+            if env_cfg.history_object_obs_per_step not in (0, 13):
+                raise ValueError("Expected 0 or 13 object reference values per history step.")
             num_future_steps = len(env_cfg.tar_motion_steps_future)
             env_cfg.n_future_obs = num_future_steps * env_cfg.n_future_obs_single
             env_cfg.num_observations = (
                 env_cfg.n_obs_single * (env_cfg.history_len + 1)
                 + env_cfg.num_object_observations + env_cfg.n_future_obs
-                + num_future_steps * env_cfg.future_object_obs_per_step + env_cfg.n_masked_priv_info
+                + num_future_steps * env_cfg.future_object_obs_per_step
+                + env_cfg.history_len * env_cfg.history_object_obs_per_step
+                + env_cfg.n_masked_priv_info
             )
         self.num_actors = cfg.env.num_actors
         self.all_actor_ids = torch.arange(self.num_actors * cfg.env.num_envs, device=sim_device, dtype=torch.int32).reshape(cfg.env.num_envs, self.num_actors)
         super().__init__(cfg, sim_params, physics_engine, sim_device, headless)
+        if self.obs_type == 'student_future' and env_cfg.history_object_obs_per_step:
+            self._tar_motion_steps_object_history = torch.arange(-env_cfg.history_len, 0, device=self.device)
     
     def _load_motions(self):
         self._motion_lib = MotionLibHOI(motion_file=self.cfg.motion.motion_file, 
@@ -56,14 +63,21 @@ class G1HOI(G1MimicFuture):
         robot_future_start = history_end + cfg.num_object_observations
         robot_future_end = robot_future_start + cfg.n_future_obs
         object_future_end = robot_future_end + len(cfg.tar_motion_steps_future) * cfg.future_object_obs_per_step
+        object_history_end = object_future_end + cfg.history_len * cfg.history_object_obs_per_step
         return torch.cat((obs[:, :history_end], obs[:, robot_future_start:robot_future_end],
-                          obs[:, object_future_end:]), dim=-1)
+                          obs[:, object_history_end:]), dim=-1)
 
     def _get_future_object_obs(self, visibility):
         motion_ids, times = self._get_reference_query(self._tar_motion_steps_future)
         object_obs = self._motion_lib.calc_object_motion_frame(motion_ids, times)
         object_obs = object_obs.reshape(*visibility.shape, self.cfg.env.future_object_obs_per_step)
         return object_obs.masked_fill_(~visibility.unsqueeze(-1), 0.0)
+
+    def _get_object_history_obs(self):
+        motion_ids, times = self._get_reference_query(self._tar_motion_steps_object_history)
+        # Pad history before the start of the clip with its first reference state.
+        object_obs = self._motion_lib.calc_object_motion_frame(motion_ids, times.clamp_min(0.0))
+        return object_obs.reshape(self.num_envs, -1)
 
     def _reset_ref_motion(self, env_ids, motion_ids=None):
         n = len(env_ids)
@@ -660,6 +674,9 @@ class G1HOI(G1MimicFuture):
                 if self.cfg.env.future_object_obs_per_step and future_obs.ndim == 3:
                     visibility = future_obs[..., -1].bool()
                     obs_components.append(self._get_future_object_obs(visibility).flatten(1))
+
+            if self.cfg.env.history_object_obs_per_step:
+                obs_components.append(self._get_object_history_obs())
             
             if self.use_masked_priv_info and masked_motion_state_obs.shape[1] > 0:
                 obs_components.append(masked_motion_state_obs)

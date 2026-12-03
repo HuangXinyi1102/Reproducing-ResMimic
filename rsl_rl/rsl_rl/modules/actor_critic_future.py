@@ -109,10 +109,11 @@ class ActorFuture(nn.Module):
                  temporal_embedding_dim=64,
                  tanh_encoder_output=False, 
                  final_layer_gain=0.1,
-                 num_object_observations=0, future_object_obs_per_step=0, **kwargs):
+                 num_object_observations=0, future_object_obs_per_step=0,
+                 history_object_obs_per_step=0, **kwargs):
         """
         Observation order: current reference, proprioception, history, optional object pose,
-        robot future frames, optional object future frames.
+        robot future frames, optional object future frames, optional object reference history.
         """
         super().__init__()
         self.num_observations = num_observations
@@ -125,16 +126,15 @@ class ActorFuture(nn.Module):
         self.num_future_observations = num_future_observations
         self.num_future_steps = num_future_steps
         self.future_object_obs_per_step = future_object_obs_per_step
+        self.history_object_obs_per_step = history_object_obs_per_step
         
         # Calculate single step sizes
         self.num_single_motion_observations = int(num_motion_observations / num_motion_steps)
         self.num_single_priop_observations = num_priop_observations
         
-        # Calculate history size
-        # The history observations are simply the single step size repeated num_history_steps times
-        # We don't need to calculate from total observations as there might be additional components like masked_priv_info
-        num_single_history_observations = num_motion_observations + num_priop_observations
-        history_size = num_single_history_observations * num_history_steps
+        num_single_history_observations = (
+            num_motion_observations + num_priop_observations + history_object_obs_per_step
+        )
         
         # Calculate future single step size
         self.num_single_future_observations = int(num_future_observations / num_future_steps) if num_future_observations > 0 else 0
@@ -214,6 +214,15 @@ class ActorFuture(nn.Module):
         object_obs = obs[:, history_end:future_start]
         future_end = future_start + self.num_future_observations
         future_obs = obs[:, future_start:future_end]
+        object_future_end = future_end + self.num_future_steps * self.future_object_obs_per_step
+
+        if self.history_object_obs_per_step > 0:
+            object_history_end = object_future_end + self.num_history_steps * self.history_object_obs_per_step
+            object_history = obs[:, object_future_end:object_history_end].reshape(
+                obs.shape[0], self.num_history_steps, self.history_object_obs_per_step
+            )
+            robot_history = history_obs.reshape(obs.shape[0], self.num_history_steps, current_size)
+            history_obs = torch.cat((robot_history, object_history), dim=-1).flatten(1)
         
         # Encode all components
         motion_latent = self.motion_encoder(motion_obs)
@@ -224,8 +233,7 @@ class ActorFuture(nn.Module):
             future_obs_reshaped = future_obs.reshape(-1, self.num_future_steps, self.num_single_future_observations)
             future_object_obs: Optional[torch.Tensor] = None
             if self.future_object_obs_per_step > 0:
-                object_end = future_end + self.num_future_steps * self.future_object_obs_per_step
-                future_object_obs = obs[:, future_end:object_end].reshape(
+                future_object_obs = obs[:, future_end:object_future_end].reshape(
                     obs.shape[0], self.num_future_steps, self.future_object_obs_per_step
                 )
             future_latent = self.future_encoder(future_obs_reshaped, future_object_obs)
@@ -277,6 +285,7 @@ class ActorCriticFuture(nn.Module):
                 temporal_embedding_dim=64,
                 num_object_observations=0,
                 future_object_obs_per_step=0,
+                history_object_obs_per_step=0,
                 **kwargs):
         if kwargs:
             print("ActorCriticFuture.__init__ got unexpected arguments, which will be ignored: " + str([key for key in kwargs.keys()]))
@@ -287,7 +296,7 @@ class ActorCriticFuture(nn.Module):
         activation_fn = get_activation(activation)
         
         # Calculate future motion dimensions based on environment config
-        # Observation structure: current + history [+ object pose] + robot future [+ object future]
+        # current + robot history [+ object pose] + robot future [+ object future] [+ object history]
         # current = motion + priop
         # history = (motion + priop) * history_steps
         # future = future_observations
@@ -305,6 +314,7 @@ class ActorCriticFuture(nn.Module):
             num_future_observations = max(
                 0, num_observations - expected_current_size - expected_history_size - num_object_observations
                 - num_future_steps * future_object_obs_per_step
+                - num_history_steps * history_object_obs_per_step
             )
             print(f"ActorCriticFuture: Calculated num_future_observations = {num_future_observations}")
         
@@ -322,6 +332,7 @@ class ActorCriticFuture(nn.Module):
             num_object_observations=num_object_observations,
             num_future_observations=num_future_observations,
             future_object_obs_per_step=future_object_obs_per_step,
+            history_object_obs_per_step=history_object_obs_per_step,
             num_future_steps=num_future_steps,
             num_history_steps=num_history_steps,
             motion_latent_dim=motion_latent_dim,
